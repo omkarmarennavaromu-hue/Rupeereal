@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>RupeeReal – Freelancer Earnings Calculator</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #0f0f1a;
+    --card: #13131f;
+    --card2: #1a1a28;
+    --border: rgba(255,255,255,0.07);
+    --accent1: #7c3aed;
+    --accent2: #2563eb;
+    --accent3: #06b6d4;
+    --grad: linear-gradient(135deg, #7c3aed, #2563eb);
+    --grad2: linear-gradient(135deg, #2563eb, #06b6d4);
+    --text: #f0f0ff;
+    --muted: #6b6b8a;
+    --muted2: #9898b8;
+    --success: #10b981;
+    --danger: #f43f5e;
+    --warn: #f59e0b;
+    --radius: 18px;
+    --radius-sm: 12px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 40px rgba(124,58,237,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', 'SF Pro Display', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--accent1); border-radius: 4px; }
+
+  /* TOP HEADER */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--grad);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(124,58,237,0.4);
+    letter-spacing: -1px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: rgba(124,58,237,0.15);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px;
+    color: #a78bfa;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 0 90px 0;
+    scroll-behavior: smooth;
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HERO BANNER */
+  .hero {
+    margin: 16px 16px 0;
+    background: var(--grad);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 140px; height: 140px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30%;
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+
+  .hero-title {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    opacity: 0.75;
+    font-weight: 400;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 12px 16px 0;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: inline-block;
+  }
+
+  /* FORM ELEMENTS */
+  .field-group { margin-bottom: 14px; }
+  .field-group:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted2);
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .amount-input-wrap {
+    flex: 1;
+    position: relative;
+  }
+
+  .currency-prefix {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted2);
+    pointer-events: none;
+  }
+
+  input[type="number"], input[type="text"], select {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 14px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .amount-input-wrap input {
+    padding-left: 32px;
+  }
+
+  input[type="number"]:focus,
+  input[type="text"]:focus,
+  select:focus {
+    border-color: var(--accent1);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+  }
+
+  input[type="number"]::placeholder { color: var(--muted); }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  select option { background: var(--card2); color: var(--text); }
+
+  /* SEGMENT CONTROL */
+  .segment {
+    display: flex;
+    background: var(--card2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    gap: 0;
+  }
+
+  .segment-btn {
+    flex: 1;
+    padding: 10px 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted2);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    user-select: none;
+    border: none;
+    background: transparent;
+  }
+
+  .segment-btn.active {
+    background: var(--grad);
+    color: #fff;
+    border-radius: 10px;
+    margin: 3px;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.35);
+  }
+
+  /* RATE ROW */
+  .rate-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rate-row span {
+    font-size: 13px;
+    color: var(--muted2);
+    white-space: nowrap;
+  }
+
+  .rate-row input {
+    flex: 1;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* RESULTS CARD */
+  .results-card {
+    background: linear-gradient(145deg, #13131f, #1a1a2e);
+    border: 1px solid rgba(124,58,237,0.2);
+    box-shadow: var(--shadow), var(--shadow-glow);
+  }
+
+  .result-main {
+    text-align: center;
+    padding: 10px 0 14px;
+  }
+
+  .result-label-small {
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-amount-big {
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: var(--grad2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .result-sub {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+  }
+
+  .result-row-label {
+    font-size: 13px;
+    color: var(--muted2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .result-row-label .icon {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .icon-green { background: rgba(16,185,129,0.15); color: var(--success); }
+  .icon-red { background: rgba(244,63,94,0.15); color: var(--danger); }
+  .icon-yellow { background: rgba(245,158,11,0.15); color: var(--warn); }
+  .icon-purple { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .icon-blue { background: rgba(37,99,235,0.15); color: #60a5fa; }
+
+  .result-row-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .result-row-val.red { color: var(--danger); }
+  .result-row-val.green { color: var(--success); }
+  .result-row-val.yellow { color: var(--warn); }
+
+  /* TAX CARD */
+  .tax-final {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .tax-box {
+    flex: 1;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .tax-box-label {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .tax-box-val {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* INSIGHT CARD */
+  .insight-card {
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(37,99,235,0.08));
+    border: 1px solid rgba(124,58,237,0.2);
+  }
+
+  .insight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+  }
+
+  .insight-item:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .insight-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .insight-text {
+    flex: 1;
+  }
+
+  .insight-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .insight-text span {
+    font-size: 12px;
+    color: var(--muted2);
+  }
+
+  /* DASHBOARD STATS */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin: 12px 16px 0;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .stat-box-label {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .stat-box-val {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* BAR CHART */
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 80px;
+    padding: 0 4px;
+    margin-top: 10px;
+  }
+
+  .bar-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    min-height: 4px;
+  }
+
+  .bar-label {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* MICROCOPY STRIP */
+  .microcopy {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 16px 0;
+    scrollbar-width: none;
+  }
+  .microcopy::-webkit-scrollbar { display: none; }
+
+  .micro-chip {
+    white-space: nowrap;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.2);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #a78bfa;
+    letter-spacing: 0.2px;
+  }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: rgba(13,13,20,0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 200;
+    padding: 0 8px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0 12px;
+    gap: 4px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .nav-btn .nav-icon {
+    font-size: 20px;
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+
+  .nav-btn .nav-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-btn.active .nav-label {
+    color: #a78bfa;
+  }
+
+  .nav-btn.active .nav-icon {
+    transform: translateY(-2px);
+  }
+
+  .nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 40px;
+    height: 2px;
+    background: var(--grad);
+    border-radius: 0 0 4px 4px;
+    transition: transform 0.25s;
+  }
+
+  .nav-btn.active::before {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  /* PROFILE PAGE */
+  .profile-avatar {
+    width: 70px;
+    height: 70px;
+    background: var(--grad);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 12px;
+    box-shadow: 0 8px 24px rgba(124,58,237,0.35);
+  }
+
+  .profile-name {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 3px;
+  }
+
+  .profile-tag {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .lifetime-val {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 6px 0 4px;
+  }
+
+  .coming-soon-list { margin-top: 10px; }
+
+  .cs-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cs-item:last-child { border-bottom: none; }
+
+  .cs-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--grad);
+    flex-shrink: 0;
+  }
+
+  .cs-label {
+    font-size: 13px;
+    color: var(--muted2);
+    flex: 1;
+  }
+
+  .cs-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: rgba(124,58,237,0.15);
+    color: #a78bfa;
+    border: 1px solid rgba(124,58,237,0.25);
+    text-transform: uppercase;
+  }
+
+  /* ABOUT PAGE */
+  .about-hero {
+    text-align: center;
+    padding: 24px 20px 20px;
+  }
+
+  .about-logo-big {
+    width: 72px;
+    height: 72px;
+    background: var(--grad);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    color: #fff;
+    margin: 0 auto 14px;
+    box-shadow: 0 8px 32px rgba(124,58,237,0.4);
+  }
+
+  .about-appname {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+
+  .about-tagline {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted2);
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .about-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .about-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 16px;
+  }
+
+  .creator-card {
+    background: linear-gradient(145deg, rgba(124,58,237,0.08), rgba(37,99,235,0.05));
+    border: 1px solid rgba(124,58,237,0.18);
+  }
+
+  .creator-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .creator-avatar {
+    width: 50px;
+    height: 50px;
+    background: var(--grad);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.3);
+  }
+
+  .creator-info { flex: 1; }
+
+  .creator-name {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .creator-ig {
+    font-size: 13px;
+    color: #a78bfa;
+    font-weight: 600;
+  }
+
+  .feature-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .feature-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--muted2);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* UTIL */
+  .mt-2 { margin-top: 8px; }
+
+  .section-space {
+    height: 12px;
+  }
+
+  .pulse {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* CALCULATE BUTTON */
+  .calc-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--grad);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(124,58,237,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 4px;
+  }
+
+  .calc-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 3px 12px rgba(124,58,237,0.25);
+  }
+
+  /* Empty state */
+  .empty-result {
+    text-align: center;
+    padding: 24px 0 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .empty-result .empty-icon {
+    font-size: 36px;
+    margin-bottom: 8px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+  <div class="logo-wrap">
+    <div class="logo-icon">₹</div>
+    <div class="logo-text"><span>Rupee</span>Real</div>
+  </div>
+  <div class="header-badge">v1.0</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+  <!-- HOME SECTION -->
+  <div class="section active" id="section-home">
+    
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-label">Freelancer Tool</div>
+      <div class="hero-title">Know what you<br>actually keep 💸</div>
+      <div class="hero-sub">Stop losing money in hidden fees</div>
+    </div>
+
+    <!-- MICROCOPY -->
+    <div class="microcopy">
+      <div class="micro-chip">✦ See your real earnings</div>
+      <div class="micro-chip">✦ Platform fee tracker</div>
+      <div class="micro-chip">✦ Tax-ready estimates</div>
+      <div class="micro-chip">✦ Wise vs PayPal compare</div>
+    </div>
+
+    <!-- STATS ROW (live) -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-box-label">Earned</div>
+        <div class="stat-box-val" id="stat-earned" style="color:#a78bfa">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-label">Lost in Fees</div>
+        <div class="stat-box-val" id="stat-lost" style="color:var(--danger)">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-label">Net Income</div>
+        <div class="stat-box-val" id="stat-net" style="color:var(--success)">₹0</div>
+      </div>
+    </div>
+
+    <!-- BAR CHART -->
+    <div class="card" style="margin-top:12px; padding: 16px 18px;">
+      <div class="card-title"><span class="dot"></span> Earnings Breakdown</div>
+      <div class="bar-chart" id="barChart">
+        <div class="bar-wrap">
+          <div class="bar" id="bar-gross" style="background:var(--grad); height:4px;"></div>
+          <div class="bar-label">Gross</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar" id="bar-fees" style="background: linear-gradient(180deg,var(--danger),#7f1d1d); height:4px;"></div>
+          <div class="bar-label">Fees</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar" id="bar-tax" style="background: linear-gradient(180deg,var(--warn),#78350f); height:4px;"></div>
+          <div class="bar-label">Tax</div>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar" id="bar-net" style="background: var(--grad2); height:4px;"></div>
+          <div class="bar-label">Net</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INPUT SECTION -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Income Details</div>
+
+      <div class="field-group">
+        <label>Invoice Amount</label>
+        <div class="input-row">
+          <div class="amount-input-wrap">
+            <span class="currency-prefix" id="currencySymbol">$</span>
+            <input type="number" id="amount" placeholder="0.00" min="0" step="0.01"/>
+          </div>
+          <select id="currency" style="width:90px; flex-shrink:0;">
+            <option value="USD">🇺🇸 USD</option>
+            <option value="EUR">🇪🇺 EUR</option>
+            <option value="GBP">🇬🇧 GBP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Platform</label>
+        <div class="segment">
+          <button class="segment-btn active" data-platform="fiverr" data-fee="0.20" onclick="selectPlatform(this)">Fiverr<br><span style="font-size:9px;opacity:0.7;">20%</span></button>
+          <button class="segment-btn" data-platform="upwork" data-fee="0.10" onclick="selectPlatform(this)">Upwork<br><span style="font-size:9px;opacity:0.7;">10%</span></button>
+          <button class="segment-btn" data-platform="direct" data-fee="0.00" onclick="selectPlatform(this)">Direct<br><span style="font-size:9px;opacity:0.7;">0%</span></button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Payment Method</label>
+        <div class="segment">
+          <button class="segment-btn active" data-method="paypal" data-fee="0.05" onclick="selectMethod(this)">PayPal<br><span style="font-size:9px;opacity:0.7;">5%</span></button>
+          <button class="segment-btn" data-method="wise" data-fee="0.02" onclick="selectMethod(this)">Wise<br><span style="font-size:9px;opacity:0.7;">2%</span></button>
+          <button class="segment-btn" data-method="bank" data-fee="0.03" onclick="selectMethod(this)">Bank<br><span style="font-size:9px;opacity:0.7;">3%</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXCHANGE RATE -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Exchange Rate</div>
+      <div class="rate-row">
+        <span>1 <span id="rateLabel">USD</span> =</span>
+        <input type="number" id="rate" value="83" min="1" style="font-size:20px; font-weight:800; text-align:center; padding:10px 12px;"/>
+        <span>₹</span>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="card results-card" id="resultsCard">
+      <div class="card-title"><span class="dot"></span> Your Real Earnings</div>
+
+      <div id="emptyResult" class="empty-result">
+        <span class="empty-icon">🧮</span>
+        Enter an amount above<br>to see your breakdown
+      </div>
+
+      <div id="resultsContent" style="display:none;">
+        <div class="result-main">
+          <div class="result-label-small">Final Amount in INR</div>
+          <div class="result-amount-big" id="finalInr">₹0</div>
+          <div class="result-sub" id="finalInrSub">after all fees</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="result-row">
+          <div class="result-row-label">
+            <span class="icon icon-green">✓</span> Original Amount
+          </div>
+          <div class="result-row-val" id="r-original">—</div>
+        </div>
+        <div class="result-row">
+          <div class="result-row-label">
+            <span class="icon icon-red">↓</span> Platform Fee
+          </div>
+          <div class="result-row-val red" id="r-platform">—</div>
+        </div>
+        <div class="result-row">
+          <div class="result-row-label">
+            <span class="icon icon-yellow">↓</span> Payment Fee
+          </div>
+          <div class="result-row-val red" id="r-payment">—</div>
+        </div>
+        <div class="result-row">
+          <div class="result-row-label">
+            <span class="icon icon-blue">₹</span> After Fees (INR)
+          </div>
+          <div class="result-row-val" id="r-afterfees">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAX -->
+    <div class="card" id="taxCard" style="display:none;">
+      <div class="card-title"><span class="dot"></span> Tax Estimation <span style="font-size:11px; color:var(--muted); font-weight:400; text-transform:none; letter-spacing:0;">&nbsp;(flat 15%)</span></div>
+
+      <div class="tax-final">
+        <div class="tax-box">
+          <div class="tax-box-label">Est. Tax</div>
+          <div class="tax-box-val" id="t-tax" style="color:var(--danger);">—</div>
+        </div>
+        <div class="tax-box">
+          <div class="tax-box-label">Post-Tax</div>
+          <div class="tax-box-val" id="t-posttax" style="color:var(--success);">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="card insight-card" id="insightCard" style="display:none;">
+      <div class="card-title"><span class="dot"></span> Smart Insights</div>
+      <div id="insightList"></div>
+    </div>
+
+    <div class="section-space"></div>
+  </div>
+
+  <!-- PROFILE SECTION -->
+  <div class="section" id="section-profile">
+
+    <!-- Profile hero -->
+    <div class="card" style="margin-top:16px; text-align:center; background: linear-gradient(145deg,#13131f,#1a1a2e); border-color:rgba(124,58,237,0.18);">
+      <div class="profile-avatar">💼</div>
+      <div class="profile-name">Freelancer Dashboard</div>
+      <div class="profile-tag">Session earnings tracker</div>
+      <div style="font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-weight:700; margin-top:14px;">Total Session Earnings</div>
+      <div class="lifetime-val" id="p-lifetime">₹0</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:4px;" id="p-invoicecount">0 invoices logged this session</div>
+    </div>
+
+    <!-- Quick stats row -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-box-label">Gross</div>
+        <div class="stat-box-val" id="p-gross" style="color:#a78bfa">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-label">Fees Paid</div>
+        <div class="stat-box-val" id="p-fees" style="color:var(--danger)">₹0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-label">Tax Set Aside</div>
+        <div class="stat-box-val" id="p-tax" style="color:var(--warn)">₹0</div>
+      </div>
+    </div>
+
+    <!-- Add Invoice Button -->
+    <div style="margin: 12px 16px 0;">
+      <button class="calc-btn" onclick="logCurrentInvoice()" style="background: var(--grad2);">
+        ＋ Log Current Calculation as Invoice
+      </button>
+    </div>
+
+    <!-- Platform breakdown -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> Platform Breakdown</div>
+      <div id="p-platform-breakdown">
+        <div style="text-align:center; padding:14px 0; color:var(--muted); font-size:13px;">No invoices logged yet.<br>Calculate an amount and tap "Log Invoice" above.</div>
+      </div>
+    </div>
+
+    <!-- Invoice history -->
+    <div class="card">
+      <div class="card-title">
+        <span class="dot"></span> Invoice History
+        <span onclick="clearInvoices()" style="margin-left:auto; font-size:10px; color:var(--danger); cursor:pointer; font-weight:700; letter-spacing:0; text-transform:none;">Clear All</span>
+      </div>
+      <div id="p-invoice-list">
+        <div style="text-align:center; padding:14px 0; color:var(--muted); font-size:13px;">No invoices yet. Log one from the Home tab.</div>
+      </div>
+    </div>
+
+    <!-- Fee efficiency card -->
+    <div class="card" style="background: linear-gradient(145deg, rgba(16,185,129,0.07), rgba(37,99,235,0.05)); border-color:rgba(16,185,129,0.18);">
+      <div class="card-title"><span class="dot"></span> Fee Efficiency</div>
+      <div class="result-row">
+        <div class="result-row-label"><span class="icon icon-green">%</span> Avg fees rate</div>
+        <div class="result-row-val" id="p-avg-fee-rate">—</div>
+      </div>
+      <div class="result-row">
+        <div class="result-row-label"><span class="icon icon-red">₹</span> Total lost to fees</div>
+        <div class="result-row-val red" id="p-total-fees">—</div>
+      </div>
+      <div class="result-row">
+        <div class="result-row-label"><span class="icon icon-green">✓</span> Effective take-home</div>
+        <div class="result-row-val green" id="p-takehome-pct">—</div>
+      </div>
+    </div>
+
+    <div class="section-space"></div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div class="section" id="section-about">
+
+    <div class="about-hero">
+      <div class="about-logo-big">₹</div>
+      <div class="about-appname">RupeeReal</div>
+      <div class="about-tagline">"Stop losing money blindly"</div>
+      <div class="about-desc">RupeeReal helps Indian freelancers understand their true take-home pay after platform fees, payment gateway cuts, and taxes — all in one clean, honest calculation.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot"></span> What we solve</div>
+      <div class="feature-pill-row">
+        <div class="feature-pill">💸 Hidden fee tracking</div>
+        <div class="feature-pill">₹ INR conversion</div>
+        <div class="feature-pill">📊 Tax estimates</div>
+        <div class="feature-pill">🔍 Platform compare</div>
+        <div class="feature-pill">💡 Smart insights</div>
+        <div class="feature-pill">🚫 No sign-up</div>
+        <div class="feature-pill">🔒 100% offline</div>
+        <div class="feature-pill">⚡ Instant calc</div>
+      </div>
+    </div>
+
+    <div class="card creator-card">
+      <div class="card-title"><span class="dot"></span> Built by</div>
+      <div class="creator-row">
+        <div class="creator-avatar">😎</div>
+        <div class="creator-info">
+          <div class="creator-name">Omkar R Marennavar</div>
+          <div class="creator-ig">📸 @07_omya_650</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.7; border-top:1px solid var(--border); padding-top:12px;">
+        Built for the Indian freelancer hustle — because every rupee you earn deserves to be understood. No fluff, no subscriptions, no data collection.
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; background: linear-gradient(145deg, rgba(6,182,212,0.07), rgba(37,99,235,0.05)); border-color:rgba(6,182,212,0.18);">
+      <div style="font-size:13px; color:var(--muted); line-height:1.8;">
+        <span style="display:block; font-size:22px; margin-bottom:8px;">🇮🇳</span>
+        Made with love for Indian freelancers<br>
+        <span style="color:var(--accent3); font-weight:700;">Know your worth. Keep more. Grow faster.</span>
+      </div>
+    </div>
+
+    <div style="text-align:center; padding: 16px; color:var(--muted); font-size:11px; letter-spacing:0.5px;">
+      RupeeReal v1.0 &nbsp;•&nbsp; No data stored or sent
+    </div>
+
+    <div class="section-space"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="navigate('home')">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" id="nav-profile" onclick="navigate('profile')">
+    <span class="nav-icon">👤</span>
+    <span class="nav-label">Profile</span>
+  </button>
+  <button class="nav-btn" id="nav-about" onclick="navigate('about')">
+    <span class="nav-icon">✦</span>
+    <span class="nav-label">About</span>
+  </button>
+</nav>
+
+<script>
+  // ── STATE ──────────────────────────────────────────────────────
+  let state = {
+    amount: 0,
+    currency: 'USD',
+    platformFee: 0.20,
+    paymentFee: 0.05,
+    rate: 83,
+    platformName: 'Fiverr',
+    paymentName: 'PayPal'
+  };
+
+  // Invoice log (session only)
+  let invoices = [];
+
+  const SYMBOLS = { USD: '$', EUR: '€', GBP: '£' };
+
+  // ── NAVIGATION ─────────────────────────────────────────────────
+  function navigate(tab) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('section-' + tab).classList.add('active');
+    document.getElementById('nav-' + tab).classList.add('active');
+    document.getElementById('mainContent').scrollTo({ top: 0, behavior: 'smooth' });
+    if (tab === 'profile') renderProfile();
+  }
+
+  // ── PLATFORM SELECT ────────────────────────────────────────────
+  function selectPlatform(btn) {
+    document.querySelectorAll('[data-platform]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.platformFee = parseFloat(btn.dataset.fee);
+    state.platformName = btn.dataset.platform.charAt(0).toUpperCase() + btn.dataset.platform.slice(1);
+    calculate();
+  }
+
+  function selectMethod(btn) {
+    document.querySelectorAll('[data-method]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.paymentFee = parseFloat(btn.dataset.fee);
+    state.paymentName = btn.dataset.method.charAt(0).toUpperCase() + btn.dataset.method.slice(1);
+    calculate();
+  }
+
+  // ── FORMATTING ─────────────────────────────────────────────────
+  function fmt(n) {
+    if (n === 0) return '₹0';
+    return '₹' + Math.round(n).toLocaleString('en-IN');
+  }
+
+  function fmtFx(n, cur) {
+    return SYMBOLS[cur] + parseFloat(n).toFixed(2);
+  }
+
+  // ── CORE CALCULATION ───────────────────────────────────────────
+  let lastCalc = null;
+
+  function calculate() {
+    const amt = parseFloat(document.getElementById('amount').value) || 0;
+    const cur = document.getElementById('currency').value;
+    const rate = parseFloat(document.getElementById('rate').value) || 83;
+
+    state.amount = amt;
+    state.currency = cur;
+    state.rate = rate;
+
+    document.getElementById('currencySymbol').textContent = SYMBOLS[cur];
+    document.getElementById('rateLabel').textContent = cur;
+
+    if (amt <= 0) {
+      document.getElementById('emptyResult').style.display = 'block';
+      document.getElementById('resultsContent').style.display = 'none';
+      document.getElementById('taxCard').style.display = 'none';
+      document.getElementById('insightCard').style.display = 'none';
+      lastCalc = null;
+      resetStats();
+      resetBars();
+      return;
+    }
+
+    const platformCut = amt * state.platformFee;
+    const afterPlatform = amt - platformCut;
+    const paymentCut = afterPlatform * state.paymentFee;
+    const afterPayment = afterPlatform - paymentCut;
+    const inrGross = amt * rate;
+    const inrAfterFees = afterPayment * rate;
+    const totalFeesInr = inrGross - inrAfterFees;
+    const tax = inrAfterFees * 0.15;
+    const postTax = inrAfterFees - tax;
+
+    // Wise comparison
+    const wiseCut = afterPlatform * 0.02;
+    const wiseInr = (afterPlatform - wiseCut) * rate;
+    const wiseSavings = wiseInr - inrAfterFees;
+
+    // Cache for invoice logging
+    lastCalc = {
+      amt, cur, rate,
+      platformName: state.platformName,
+      paymentName: state.paymentName,
+      platformFee: state.platformFee,
+      paymentFee: state.paymentFee,
+      platformCut, paymentCut,
+      inrGross, inrAfterFees,
+      totalFeesInr, tax, postTax
+    };
+
+    document.getElementById('emptyResult').style.display = 'none';
+    document.getElementById('resultsContent').style.display = 'block';
+    document.getElementById('taxCard').style.display = 'block';
+    document.getElementById('insightCard').style.display = 'block';
+
+    document.getElementById('finalInr').textContent = fmt(inrAfterFees);
+    document.getElementById('finalInrSub').textContent = `after ${Math.round(state.platformFee*100)}% platform + ${Math.round(state.paymentFee*100)}% payment fees`;
+    document.getElementById('r-original').textContent = fmtFx(amt, cur) + ' = ' + fmt(inrGross);
+    document.getElementById('r-platform').textContent = '−' + fmtFx(platformCut.toFixed(2), cur) + ' (' + Math.round(state.platformFee*100) + '%)';
+    document.getElementById('r-payment').textContent = '−' + fmtFx(paymentCut.toFixed(2), cur) + ' (' + Math.round(state.paymentFee*100) + '%)';
+    document.getElementById('r-afterfees').textContent = fmt(inrAfterFees);
+    document.getElementById('t-tax').textContent = fmt(tax);
+    document.getElementById('t-posttax').textContent = fmt(postTax);
+    document.getElementById('stat-earned').textContent = fmt(inrGross);
+    document.getElementById('stat-lost').textContent = fmt(totalFeesInr);
+    document.getElementById('stat-net').textContent = fmt(postTax);
+
+    // Insights
+    const insights = [];
+    insights.push({
+      icon: '🔥', bg: 'rgba(244,63,94,0.12)',
+      title: `You lost ${fmt(totalFeesInr)} in fees`,
+      sub: `${Math.round((totalFeesInr/inrGross)*100)}% of your gross went to platforms & payment gateways`
+    });
+    if (state.paymentName.toLowerCase() !== 'wise' && wiseSavings > 0) {
+      insights.push({
+        icon: '💡', bg: 'rgba(6,182,212,0.12)',
+        title: `Switch to Wise → Save ${fmt(wiseSavings)}`,
+        sub: `Using Wise (2%) instead of ${state.paymentName} (${Math.round(state.paymentFee*100)}%) saves you real money`
+      });
+    }
+    if (state.platformFee > 0) {
+      const directInr = (amt * 0.98) * rate;
+      const platSavings = directInr - inrAfterFees;
+      if (platSavings > 0) {
+        insights.push({
+          icon: '🚀', bg: 'rgba(124,58,237,0.12)',
+          title: `Direct clients could save you ${fmt(platSavings)}`,
+          sub: `Cutting ${state.platformName}'s ${Math.round(state.platformFee*100)}% fee on this invoice adds up fast`
+        });
+      }
+    }
+    document.getElementById('insightList').innerHTML = insights.map(i => `
+      <div class="insight-item">
+        <div class="insight-icon" style="background:${i.bg};">${i.icon}</div>
+        <div class="insight-text"><strong>${i.title}</strong><span>${i.sub}</span></div>
+      </div>`).join('');
+
+    updateBars(inrGross, totalFeesInr, tax, postTax);
+  }
+
+  // ── INVOICE LOGGING ────────────────────────────────────────────
+  function logCurrentInvoice() {
+    if (!lastCalc) {
+      alert('Please go to Home tab, enter an amount and calculate first.');
+      return;
+    }
+    const inv = {
+      id: Date.now(),
+      ts: new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'}),
+      ...lastCalc
+    };
+    invoices.unshift(inv);
+    renderProfile();
+
+    // Visual feedback
+    const btn = document.querySelector('[onclick="logCurrentInvoice()"]');
+    btn.textContent = '✓ Invoice Logged!';
+    btn.style.background = 'linear-gradient(135deg,#10b981,#059669)';
+    setTimeout(() => {
+      btn.textContent = '＋ Log Current Calculation as Invoice';
+      btn.style.background = '';
+    }, 1800);
+  }
+
+  function clearInvoices() {
+    if (invoices.length === 0) return;
+    if (confirm('Clear all logged invoices this session?')) {
+      invoices = [];
+      renderProfile();
+    }
+  }
+
+  // ── RENDER PROFILE ─────────────────────────────────────────────
+  function renderProfile() {
+    if (invoices.length === 0) {
+      document.getElementById('p-lifetime').textContent = '₹0';
+      document.getElementById('p-invoicecount').textContent = '0 invoices logged this session';
+      document.getElementById('p-gross').textContent = '₹0';
+      document.getElementById('p-fees').textContent = '₹0';
+      document.getElementById('p-tax').textContent = '₹0';
+      document.getElementById('p-avg-fee-rate').textContent = '—';
+      document.getElementById('p-total-fees').textContent = '—';
+      document.getElementById('p-takehome-pct').textContent = '—';
+      document.getElementById('p-invoice-list').innerHTML = '<div style="text-align:center;padding:14px 0;color:var(--muted);font-size:13px;">No invoices yet. Log one from the Home tab.</div>';
+      document.getElementById('p-platform-breakdown').innerHTML = '<div style="text-align:center;padding:14px 0;color:var(--muted);font-size:13px;">No invoices logged yet.<br>Calculate an amount and tap "Log Invoice" above.</div>';
+      return;
+    }
+
+    const totalGross = invoices.reduce((s,i) => s + i.inrGross, 0);
+    const totalFees  = invoices.reduce((s,i) => s + i.totalFeesInr, 0);
+    const totalTax   = invoices.reduce((s,i) => s + i.tax, 0);
+    const totalNet   = invoices.reduce((s,i) => s + i.postTax, 0);
+    const avgFeeRate = totalGross > 0 ? (totalFees / totalGross * 100) : 0;
+    const takeHomePct = totalGross > 0 ? (totalNet / totalGross * 100) : 0;
+
+    document.getElementById('p-lifetime').textContent = fmt(totalNet);
+    document.getElementById('p-invoicecount').textContent = `${invoices.length} invoice${invoices.length>1?'s':''} logged this session`;
+    document.getElementById('p-gross').textContent = fmt(totalGross);
+    document.getElementById('p-fees').textContent = fmt(totalFees);
+    document.getElementById('p-tax').textContent = fmt(totalTax);
+    document.getElementById('p-avg-fee-rate').textContent = avgFeeRate.toFixed(1) + '%';
+    document.getElementById('p-total-fees').textContent = fmt(totalFees);
+    document.getElementById('p-takehome-pct').textContent = takeHomePct.toFixed(1) + '% of gross';
+
+    // Platform breakdown
+    const platMap = {};
+    invoices.forEach(inv => {
+      if (!platMap[inv.platformName]) platMap[inv.platformName] = { count:0, gross:0, fees:0, net:0 };
+      platMap[inv.platformName].count++;
+      platMap[inv.platformName].gross += inv.inrGross;
+      platMap[inv.platformName].fees  += inv.totalFeesInr;
+      platMap[inv.platformName].net   += inv.postTax;
+    });
+    const platIcons = { Fiverr:'🟢', Upwork:'🔵', Direct:'⚡' };
+    document.getElementById('p-platform-breakdown').innerHTML = Object.keys(platMap).map(p => {
+      const d = platMap[p];
+      return `
+        <div class="result-row">
+          <div class="result-row-label">
+            <span class="icon icon-purple">${platIcons[p]||'📦'}</span>
+            ${p} <span style="color:var(--muted);font-size:11px;margin-left:4px;">(${d.count})</span>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:13px;font-weight:700;color:var(--text);">${fmt(d.net)}</div>
+            <div style="font-size:10px;color:var(--muted);">gross ${fmt(d.gross)}</div>
+          </div>
+        </div>`;
+    }).join('<div class="divider" style="margin:6px 0;"></div>');
+
+    // Invoice history
+    document.getElementById('p-invoice-list').innerHTML = invoices.map(inv => `
+      <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+          <div>
+            <span style="font-size:13px;font-weight:700;">${SYMBOLS[inv.cur]}${inv.amt} ${inv.cur}</span>
+            <span style="font-size:10px;color:var(--muted);margin-left:6px;">${inv.platformName} · ${inv.paymentName}</span>
+          </div>
+          <span style="font-size:10px;color:var(--muted);">${inv.ts}</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:11px;background:rgba(16,185,129,0.1);color:var(--success);padding:2px 8px;border-radius:8px;font-weight:600;">Net ${fmt(inv.postTax)}</span>
+          <span style="font-size:11px;background:rgba(244,63,94,0.1);color:var(--danger);padding:2px 8px;border-radius:8px;font-weight:600;">Fees ${fmt(inv.totalFeesInr)}</span>
+          <span style="font-size:11px;background:rgba(245,158,11,0.1);color:var(--warn);padding:2px 8px;border-radius:8px;font-weight:600;">Tax ${fmt(inv.tax)}</span>
+        </div>
+      </div>`).join('') + '<div style="height:4px;"></div>';
+  }
+
+  function resetStats() {
+    document.getElementById('stat-earned').textContent = '₹0';
+    document.getElementById('stat-lost').textContent = '₹0';
+    document.getElementById('stat-net').textContent = '₹0';
+  }
+
+  function resetBars() {
+    ['bar-gross','bar-fees','bar-tax','bar-net'].forEach(id => {
+      document.getElementById(id).style.height = '4px';
+    });
+  }
+
+  function updateBars(gross, fees, tax, net) {
+    const MAX_HEIGHT = 72;
+    const vals = { 'bar-gross': gross, 'bar-fees': fees, 'bar-tax': tax, 'bar-net': net };
+    Object.keys(vals).forEach(id => {
+      const pct = gross > 0 ? (vals[id] / gross) : 0;
+      document.getElementById(id).style.height = Math.max(4, Math.round(pct * MAX_HEIGHT)) + 'px';
+    });
+  }
+
+  // ── EVENT LISTENERS ────────────────────────────────────────────
+  document.getElementById('amount').addEventListener('input', calculate);
+  document.getElementById('currency').addEventListener('change', calculate);
+  document.getElementById('rate').addEventListener('input', calculate);
+
+  calculate();
+</script>
+</body>
+</html>
